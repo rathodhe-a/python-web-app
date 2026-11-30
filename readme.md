@@ -128,7 +128,7 @@ source venv/bin/activate
 
 ```bash
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r streamlit-app/requirements.txt
 ```
 
 Verify:
@@ -144,7 +144,7 @@ pip list
 For Streamlit:
 
 ```bash
-streamlit run app.py --server.port 8501
+streamlit run streamlit-app/app.py --server.port 8501
 ```
 
 Browse:
@@ -184,7 +184,7 @@ WorkingDirectory=/home/ec2-user/python-web-app
 
 Environment="PATH=/home/ec2-user/python-web-app/venv/bin"
 
-ExecStart=/home/ec2-user/python-web-app/venv/bin/streamlit run app.py \
+ExecStart=/home/ec2-user/python-web-app/venv/bin/streamlit run streamlit-app/app.py \
 --server.port 8501 \
 --server.address 0.0.0.0
 
