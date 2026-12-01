@@ -184,7 +184,7 @@ WorkingDirectory=/home/ec2-user/python-web-app/streamlit-app
 
 Environment="PATH=/home/ec2-user/python-web-app/streamlit-app/venv/bin"
 
-ExecStart=/home/ec2-user/python-web-app/streamlit-app/venv/bin/streamlit run streamlit-app/app.py \
+ExecStart=/home/ec2-user/python-web-app/streamlit-app/venv/bin/streamlit run app.py \
 --server.port 8501 \
 --server.address 0.0.0.0
 
