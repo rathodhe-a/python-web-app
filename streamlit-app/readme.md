@@ -105,7 +105,7 @@ git clone https://github.com/rathodhe-a/python-web-app.git
 Navigate into project:
 
 ```bash
-cd python-web-app
+cd python-web-app/streamlit-app
 ```
 
 ---
@@ -128,7 +128,7 @@ source venv/bin/activate
 
 ```bash
 pip install --upgrade pip
-pip install -r streamlit-app/requirements.txt
+pip install -r requirements.txt
 ```
 
 Verify:
@@ -144,7 +144,7 @@ pip list
 For Streamlit:
 
 ```bash
-streamlit run streamlit-app/app.py --server.port 8501
+streamlit run app.py --server.port 8501
 ```
 
 Browse:
@@ -180,11 +180,11 @@ After=network.target
 User=ec2-user
 Group=ec2-user
 
-WorkingDirectory=/home/ec2-user/python-web-app
+WorkingDirectory=/home/ec2-user/python-web-app/streamlit-app
 
-Environment="PATH=/home/ec2-user/python-web-app/venv/bin"
+Environment="PATH=/home/ec2-user/python-web-app/streamlit-app/venv/bin"
 
-ExecStart=/home/ec2-user/python-web-app/venv/bin/streamlit run streamlit-app/app.py \
+ExecStart=/home/ec2-user/python-web-app/streamlit-app/venv/bin/streamlit run streamlit-app/app.py \
 --server.port 8501 \
 --server.address 0.0.0.0
 
@@ -447,7 +447,7 @@ sudo nginx -t
 # Recommended Project Structure
 
 ```text
-python-web-app/
+python-web-app/streamlit-app
 │
 ├── app.py
 ├── requirements.txt
