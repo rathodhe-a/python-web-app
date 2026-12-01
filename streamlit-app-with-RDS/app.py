@@ -1,4 +1,55 @@
 import streamlit as st
+import pymysql
+import pandas as pd
+
+
+def get_connection():
+    return pymysql.connect(
+        host=st.secrets["rds"]["host"],
+        port=st.secrets["rds"]["port"],
+        user=st.secrets["rds"]["user"],
+        password=st.secrets["rds"]["password"],
+        database=st.secrets["rds"]["database"],
+        cursorclass=pymysql.cursors.DictCursor
+    )
+
+
+def insert_user(name, email):
+    conn = get_connection()
+
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO users (name, email)
+                VALUES (%s,%s)
+                """,
+                (name, email)
+            )
+        conn.commit()
+
+    finally:
+        conn.close()
+
+
+def get_users():
+
+    conn = get_connection()
+
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                SELECT *
+                FROM users
+                ORDER BY id DESC
+            """)
+
+            result = cursor.fetchall()
+
+        return result
+
+    finally:
+        conn.close()
 
 # Page Settings
 st.set_page_config(
@@ -98,11 +149,37 @@ elif page == "Users":
     st.subheader("User Management")
 
     name = st.text_input("User Name")
-
     email = st.text_input("Email")
 
     if st.button("Create User"):
-        st.success(f"User {name} created successfully")
+
+        if name and email:
+
+            insert_user(name, email)
+
+            st.success(
+                f"User {name} created successfully"
+            )
+
+        else:
+
+            st.warning(
+                "Please enter name and email"
+            )
+
+    st.divider()
+
+    st.subheader("Existing Users")
+
+    users = get_users()
+
+    if users:
+        st.dataframe(
+            pd.DataFrame(users),
+            use_container_width=True
+        )
+    else:
+        st.info("No users found")
 
 
 # Servers
